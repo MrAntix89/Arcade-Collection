@@ -1,0 +1,46 @@
+{
+  "name": "flux-prototype",
+  "private": true,
+  "version": "0.1.0",
+  "author": "FLUX Team",
+  "description": "FLUX - 2D Physics Prototype",
+  "main": "electron/main.js",
+  "type": "commonjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "electron:start": "npm run build && electron .",
+    "electron:make": "npm run build && electron-builder",
+    "electron:make-unsigned": "set CSC_IDENTITY_AUTO_DISCOVERY=false && npm run build && electron-builder --dir -c.win.verifyUpdateCodeSignature=false"
+  },
+  "build": {
+    "appId": "com.flux.game",
+    "win": {
+      "target": "dir"
+    },
+    "directories": {
+      "output": "dist_electron"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ]
+  },
+  "dependencies": {
+    "phaser": "^3.80.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.2.2",
+    "vite": "^5.0.0",
+    "eslint": "^8.56.0",
+    "prettier": "^3.2.0",
+    "@types/node": "^20.0.0",
+    "electron": "^28.0.0",
+    "electron-builder": "^24.0.0",
+    "wait-on": "^7.0.0",
+    "concurrently": "^8.0.0"
+  }
+}
